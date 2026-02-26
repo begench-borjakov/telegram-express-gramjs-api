@@ -1,23 +1,25 @@
 {
-  "name": "telegram-express-gramjs-api",
-  "version": "1.0.0",
-  "description": "REST API service using Express + GramJS with file-based Telegram session.",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "dotenv": "^17.3.1",
-    "express": "^5.2.1",
-    "telegram": "^2.26.22"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^25.3.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
-  }
+    "name": "telegram-express-gramjs-api",
+    "version": "1.0.0",
+    "description": "REST API service using Express + GramJS with file-based Telegram session.",
+    "main": "dist/server.js",
+    "scripts": {
+        "dev": "tsx watch src/server.ts",
+        "build": "tsc",
+        "start": "node dist/server.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "dotenv": "^17.3.1",
+        "express": "^5.2.1",
+        "telegram": "^2.26.22"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/node": "^25.3.1",
+        "tsx": "^4.21.0",
+        "typescript": "^5.9.3"
+    }
 }
