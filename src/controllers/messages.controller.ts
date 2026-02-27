@@ -1,36 +1,47 @@
 import type { Request, Response, NextFunction } from 'express'
-import { telegramService } from '../services/telegram.service'
-import { AppError } from '../utils/errors'
+import { messagesService } from '../services/messages.service'
+import type {
+    ValidatedSendToPhoneBody,
+    ValidatedSendToUsernameBody,
+} from '../types/messages.types'
 
-export async function sendMessage(
+export async function sendToPhone(
     req: Request,
     res: Response,
     next: NextFunction,
 ) {
     try {
-        const validatedBody = req.validatedBody
+        const { phone, message } = req.validatedBody as ValidatedSendToPhoneBody
 
-        // На случай, если забыли подключить middleware в routes
-        if (!validatedBody) {
-            throw new AppError('VALIDATION_ERROR', 400)
-        }
+        const result = await messagesService.sendToPhone({ phone, message })
 
-        const { message, phone, username } = validatedBody
+        return res.status(200).json({
+            success: true,
+            sentTo: result.sentTo,
+        })
+    } catch (err) {
+        return next(err)
+    }
+}
 
-        // phone branch
-        if (phone) {
-            await telegramService.sendToPhone({ phone, message })
-            return res.json({ success: true, sentTo: phone })
-        }
+export async function sendToUsername(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+) {
+    try {
+        const { username, message } =
+            req.validatedBody as ValidatedSendToUsernameBody
 
-        // username branch
-        if (username) {
-            await telegramService.sendToUsername({ username, message })
-            return res.json({ success: true, sentTo: `@${username}` })
-        }
+        const result = await messagesService.sendToUsername({
+            username,
+            message,
+        })
 
-        // Теоретически не должно случиться, но пусть будет защита
-        throw new AppError('VALIDATION_ERROR', 400)
+        return res.status(200).json({
+            success: true,
+            sentTo: result.sentTo,
+        })
     } catch (err) {
         return next(err)
     }

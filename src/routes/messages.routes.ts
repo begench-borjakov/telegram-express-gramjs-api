@@ -1,7 +1,12 @@
 import { Router } from 'express'
-import { sendMessage } from '../controllers/messages.controller'
-import { validateSendMessageMiddleware } from '../middlewares/validate'
+import { sendToPhone, sendToUsername } from '../controllers/messages.controller'
+import {
+    validateSendToPhone,
+    validateSendToUsername,
+} from '../middlewares/validate'
 
 export const messagesRoutes = Router()
 
-messagesRoutes.post('/send', validateSendMessageMiddleware, sendMessage)
+messagesRoutes.post('/send', validateSendToPhone, sendToPhone)
+
+messagesRoutes.post('/send/username', validateSendToUsername, sendToUsername)

@@ -5,7 +5,7 @@ import readline from 'node:readline'
 import { TelegramClient, Api } from 'telegram'
 import { StringSession } from 'telegram/sessions'
 import { AppError } from '../utils/errors'
-import { PhoneNumber, TelegramUsername } from './telegram.types'
+import { PhoneNumber, TelegramUsername } from '../types/telegram.types'
 import type { EntityLike } from 'telegram/define'
 
 const SESSION_FILE_PATH = path.join(process.cwd(), 'session.txt')

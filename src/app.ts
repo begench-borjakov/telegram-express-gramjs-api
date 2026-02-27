@@ -1,7 +1,7 @@
 import express from 'express'
 import { authRoutes } from './routes/auth.routes'
 import { messagesRoutes } from './routes/messages.routes'
-import { errorHandler } from './utils/errors'
+import { errorHandler } from './middlewares/errorHandler'
 
 export function createApp() {
     const app = express()

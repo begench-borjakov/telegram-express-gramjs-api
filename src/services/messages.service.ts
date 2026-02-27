@@ -1,6 +1,6 @@
 import { AppError } from '../utils/errors'
 import { telegramService } from './telegram.service'
-import { SendToPhoneInput, SendToUsernameInput } from './telegram.types'
+import { SendToPhoneInput, SendToUsernameInput } from '../types/telegram.types'
 
 export class MessagesService {
     async sendToPhone(input: SendToPhoneInput): Promise<{ sentTo: string }> {
