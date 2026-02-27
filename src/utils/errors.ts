@@ -1,7 +1,6 @@
-import type { NextFunction, Request, Response } from 'express'
-
 export type ErrorCode =
     | 'VALIDATION_ERROR'
+    | 'INVALID_PHONE'
     | 'NOT_AUTHORIZED'
     | 'USER_NOT_FOUND'
     | 'FLOOD_WAIT'
@@ -11,27 +10,13 @@ export type ErrorCode =
     | 'INTERNAL_ERROR'
 
 export class AppError extends Error {
-    constructor(
-        public code: ErrorCode,
-        public status = 400,
-    ) {
+    public readonly code: ErrorCode
+    public readonly status: number
+
+    constructor(code: ErrorCode, status = 500) {
         super(code)
         this.name = 'AppError'
+        this.code = code
+        this.status = status
     }
-}
-
-export function errorHandler(
-    err: unknown,
-    _req: Request,
-    res: Response,
-    _next: NextFunction,
-) {
-    if (res.headersSent) return
-
-    if (err instanceof AppError) {
-        return res.status(err.status).json({ success: false, error: err.code })
-    }
-
-    console.error(err)
-    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR' })
 }
